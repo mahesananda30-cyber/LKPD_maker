@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LKPD Maker — Dari tujuan pembelajaran menjadi LKPD menarik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --tinta:#1c2147;--biru:#3049d6;--kuning:#ffd23f;--koral:#ff5d73;--hijau:#12a672;--ungu:#7b4fe0;--langit:#eef2ff;
+  --judul:'Baloo 2','Nunito',system-ui,sans-serif;--isi:'Nunito',system-ui,'Noto Naskh Arabic',sans-serif
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--isi);color:var(--tinta);background:var(--langit);line-height:1.5}
+h1,h2,h3{font-family:var(--judul);line-height:1.15;margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:wait;opacity:.6}
+:focus-visible{outline:3px solid var(--koral);outline-offset:2px}
+.wadah{max-width:1260px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#253bc2 0%,#3049d6 55%,#5b3fd6 100%);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:14px;padding-bottom:14px}
+.logo{font:800 1.5rem var(--judul);display:flex;align-items:center;gap:8px}
+.logo span{background:var(--kuning);color:var(--tinta);border-radius:10px;padding:0 8px;transform:rotate(-6deg)}
+.tombol{border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:#fff;color:var(--tinta)}
+.kuning{background:var(--kuning);box-shadow:0 4px 0 #c79c00}
+.kuning:active{transform:translateY(3px);box-shadow:0 1px 0 #c79c00}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;padding-top:26px;padding-bottom:52px}
+.hero h1{font-size:clamp(2rem,4.4vw,3.4rem)}
+.hero p{max-width:36em;font-size:1.08rem}
+.kertas{position:relative;justify-self:center;width:min(290px,82%);background:#fff;color:var(--tinta);border-radius:12px;padding:20px;transform:rotate(3deg);box-shadow:14px 14px 0 var(--kuning)}
+.kertas b{font:800 1.25rem var(--judul)}
+.kertas i{display:block;font-style:normal;margin-top:9px;border-radius:8px;padding:5px 10px;font-weight:800;border:2px solid}
+.kertas u{display:block;height:14px;border-bottom:2px dotted #9aa}
+.kertas .stiker{position:absolute;top:-24px;right:-14px;font-size:2.9rem;transform:rotate(12deg)}
+.gelombang{height:28px;background:radial-gradient(circle at 20px 0,#253bc2 20px,transparent 21px) 0 0/40px 28px repeat-x}
+.langkah{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:8px 0 26px;padding:0;list-style:none;counter-reset:l}
+.langkah li{counter-increment:l;display:flex;gap:12px;align-items:center;font-weight:700;background:#fff;padding:12px 14px;border-radius:14px;box-shadow:0 4px 14px rgba(28,33,71,.06)}
+.langkah li::before{content:counter(l);flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 1.25rem var(--judul);color:#fff;background:var(--koral)}
+.langkah li:nth-child(2)::before{background:var(--hijau)}
+.langkah li:nth-child(3)::before{background:var(--ungu)}
+.kerja{display:grid;grid-template-columns:380px minmax(0,1fr);gap:24px;align-items:start;padding-bottom:48px}
+form{background:#fff;border-radius:20px;padding:20px;border-top:10px solid var(--koral);box-shadow:0 10px 28px rgba(28,33,71,.08)}
+form h2{font-size:1.6rem;margin-bottom:6px}
+fieldset{border:0;padding:0;margin:14px 0 0}
+label,legend{display:block;font-weight:800;margin:12px 0 5px;padding:0}
+input[type=text],input[type=password],input[type=url],select,textarea{width:100%;border:2px solid #d5dbf5;border-radius:10px;padding:9px 11px;background:#fff}
+textarea{min-height:82px;resize:vertical}
+.kelas{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.kelas label,.pil label{margin:0;cursor:pointer;position:relative}
+.kelas input,.pil input{position:absolute;opacity:0}
+.kelas span{display:block;text-align:center;font:800 1.3rem var(--judul);border-radius:12px;border:3px solid var(--w);color:var(--tinta);padding:3px 0}
+.kelas input:checked+span{background:var(--w);color:#fff;transform:translateY(-2px);box-shadow:0 4px 0 rgba(28,33,71,.22)}
+.pil{display:flex;flex-wrap:wrap;gap:6px}
+.pil span{display:block;border:2px solid #d5dbf5;border-radius:99px;padding:5px 12px;font-weight:700;font-size:.9rem}
+.pil input:checked+span{background:var(--ungu);border-color:var(--ungu);color:#fff}
+input:focus-visible+span{outline:3px solid var(--koral);outline-offset:2px}
+.kecil{font-size:.84rem;font-weight:400;margin:4px 0 0;color:#4a5080}
+.utama{width:100%;margin-top:18px;font:800 1.2rem var(--judul);padding:12px}
+.alat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#fff;border-radius:16px;padding:10px;margin-bottom:10px;box-shadow:0 6px 18px rgba(28,33,71,.06)}
+.alat .tombol{background:var(--langit);padding:8px 12px;font-size:.92rem}
+.alat .tombol.cetak{background:var(--hijau);color:#fff}
+.alat label{display:flex;gap:6px;align-items:center;margin:0;font-size:.88rem}
+#status{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:var(--kuning);font-weight:700;white-space:pre-line}
+#status:empty{display:none}
+#status.galat{background:#ffe0e4;border:2px solid var(--koral)}
+#bingkai{overflow:auto;padding:4px 0 20px}
+.kosong{border:3px dashed #aab4ea;border-radius:20px;padding:56px 24px;text-align:center;background:#fff}
+.kosong b{display:block;font:800 1.45rem var(--judul);margin-bottom:6px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(460px,92vw);color:var(--tinta)}
+dialog textarea{min-height:92px}
+dialog::backdrop{background:rgba(28,33,71,.55)}
+footer{text-align:center;padding:18px 16px 36px;font-size:.9rem;color:#3d4473}
+
+/* ===== Lembar A4 Bergaya Poster ===== */
+#lembar{
+  --fs:11pt;--g:1;--aksen:var(--biru);--muda:#eef2ff;
+  width:210mm;min-height:296mm;margin:0 auto;background:#fff;color:#111;
+  padding:9mm 10.5mm 8.5mm;display:flex;flex-direction:column;gap:.55em;
+  font-size:var(--fs);line-height:1.34;position:relative;
+  box-shadow:0 12px 36px rgba(28,33,71,.18);border-radius:10px;
+  border:3px solid color-mix(in srgb,var(--aksen) 38%,#fff)
+}
+#lembar [contenteditable]{outline:0;border-radius:4px;min-width:1.4em;overflow-wrap:anywhere}
+#lembar [contenteditable]:hover{background:#fff6cc}
+#lembar [contenteditable]:focus{background:#fff6cc;box-shadow:0 0 0 2px var(--kuning)}
+.poster-ribbon{
+  position:absolute;top:10px;right:12px;
+  background:var(--kuning);color:var(--tinta);font:800 .72em var(--judul);
+  padding:2px 10px;border-radius:99px;border:1.5px solid var(--tinta);letter-spacing:.04em
+}
+.kop{
+  display:flex;gap:.8em;align-items:center;
+  background:linear-gradient(120deg,var(--muda) 0%,#fff 72%);
+  border:2.5px solid var(--aksen);border-radius:16px;padding:.5em .85em
+}
+.ikon{
+  font-size:2.7em;line-height:1;flex:none;background:#fff;
+  border:2px solid var(--aksen);border-radius:14px;padding:.12em .2em
+}
+.ikon img{width:1.35em;height:1.35em;object-fit:contain;display:block}
+.kop .tengah{flex:1;min-width:0}
+.kop h2{font-size:1.78em;color:var(--aksen);text-transform:uppercase;letter-spacing:.01em}
+.kop .meta{font-weight:700;font-size:.86em;color:#2b325c}
+.identitas{display:grid;grid-template-columns:1.4fr 1fr;gap:.15em 1.5em;font-weight:700;background:#fafbff;border:1.5px solid #d6dcf5;border-radius:12px;padding:.35em .8em}
+.identitas div{border-bottom:1.5px dotted #666;padding-top:.32em}
+.tujuan{background:var(--muda);border-left:6px solid var(--aksen);border-radius:10px;padding:.42em .8em}
+.bagian{border:1.8px solid #cfd5ee;border-left:7px solid var(--w);border-radius:14px;padding:.42em .75em .55em;position:relative;background:#fff}
+.bagian h3{font-size:1.18em;display:flex;gap:.4em;align-items:center;text-transform:uppercase}
+.bagian h3 .no{background:var(--w);color:#fff;font-size:.78em;padding:.08em .5em;border-radius:99px}
+.bacaan{margin:.3em 0;border:2px dashed #9ea8d8;background:#fcfdff;border-radius:10px;padding:.42em .65em;white-space:pre-line}
+.soal{position:relative;display:flex;gap:.55em;margin-top:.45em}
+.soal>b{flex:none;width:1.55em;height:1.55em;border-radius:50%;background:var(--w);color:#fff;display:grid;place-items:center;font-size:.84em;margin-top:.12em}
+.soal>div{flex:1;min-width:0}
+.solo{display:inline-block;font-size:.68em;font-weight:800;border:1.5px solid var(--w);color:var(--w);border-radius:99px;padding:0 .55em;margin-right:.45em;vertical-align:middle}
+
+/* Ilustrasi Poster Besar */
+.visual{display:grid;grid-template-columns:repeat(auto-fit,minmax(calc(115px*var(--g,1)),1fr));gap:.55em;margin:.38em 0}
+.visual figure{
+  margin:0;text-align:center;
+  background:linear-gradient(180deg,#f8faff 0%,#eef3ff 100%);
+  border:2px solid #c7d1f5;border-radius:14px;padding:.45em .5em;
+  box-shadow:0 4px 0 rgba(48,73,214,.08)
+}
+.visual figure.poster-hero{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.7em;padding:.55em .75em}
+.visual .emoji{font-size:calc(2.5em*var(--g,1));line-height:1.15;display:block}
+.visual svg.poster-art{display:block;width:100%;max-width:calc(190px*var(--g,1));height:calc(112px*var(--g,1));margin:0 auto}
+.visual figure.poster-hero svg.poster-art{max-width:calc(330px*var(--g,1));height:calc(142px*var(--g,1))}
+.visual .foto{max-height:calc(13em*var(--g,1));max-width:100%;border-radius:10px;border:2px solid #b8c4f0}
+.visual figcaption{font-size:.86em;font-weight:800;margin-top:.25em;color:#1c2147;background:#fff;border-radius:99px;padding:.08em .55em;display:inline-block;border:1px solid #d5dbf5}
+.cerita{display:flex;gap:.65em;align-items:center}
+.cerita .bacaan{flex:1;min-width:0}
+.hiasan{font-size:calc(2.6em*var(--g,1));line-height:1.1;background:#fff6cc;border:2px solid #f0c419;border-radius:14px;padding:.2em .35em;text-align:center}
+
+.garis{height:1.7em;border-bottom:1.5px dotted #666}
+.gambar{border:2px dashed #7f8dc9;background:#fafbff;border-radius:12px;margin-top:.3em}
+table.isian{width:100%;border-collapse:collapse;margin-top:.3em;table-layout:fixed}
+.isian th,.isian td{border:1.5px solid #666;padding:.2em .45em;height:1.85em;text-align:left;vertical-align:top}
+.isian th{background:var(--muda)}
+.pilihan{display:grid;grid-template-columns:1fr 1fr;gap:.25em 1em;margin-top:.25em}
+.pilihan span::before{content:"";display:inline-block;width:.9em;height:.9em;border:2px solid #333;border-radius:50%;margin-right:.45em}
+.jodoh{display:grid;grid-template-columns:1fr 1fr;gap:.35em 22%;margin-top:.28em}
+.jodoh>div{border:1.8px solid #7f8dc9;background:#f9fbff;border-radius:10px;padding:.22em .55em;position:relative;font-weight:700}
+.jodoh>div::after{content:"●";position:absolute;right:-1.05em;top:.22em;font-size:.85em;color:var(--aksen)}
+.jodoh>div:nth-child(even)::after{right:auto;left:-1.05em}
+.bilangan{display:flex;justify-content:space-between;border-top:2.5px solid #222;margin:1.5em .5em .25em}
+.bilangan span{position:relative;padding-top:.35em;font-size:.86em;min-width:1px;text-align:center;font-weight:700}
+.bilangan span::before{content:"";position:absolute;top:-6px;left:50%;border-left:2px solid #222;height:10px}
+.refleksi .soal{align-items:baseline}
+.wajah{display:flex;gap:1.1em;align-items:center;margin-top:.35em;font-weight:800}
+.wajah span{font-size:1.6em;filter:grayscale(1)}
+.kendali{position:absolute;right:6px;top:-11px;display:flex;gap:3px;opacity:0;pointer-events:none;z-index:2;font-size:12px}
+.kendali button,.kendali select{border:1px solid #9aa3d8;background:#fff;border-radius:6px;padding:1px 7px;font-size:12px}
+.bagian:hover>.kendali,.bagian:focus-within>.kendali,.soal:hover .kendali,.soal:focus-within .kendali{opacity:1;pointer-events:auto}
+.soal .kendali{top:-1.6em}
+@media (hover:none){.bagian>.kendali{opacity:1;pointer-events:auto}}
+#lembar.tanpa-solo .solo{display:none}
+#lembar.hp{--aksen:#000;--muda:#eee;filter:grayscale(1)}
+#lembar.hp .poster-ribbon{background:#fff;color:#000}
+
+@media (max-width:960px){.kerja,.hero{grid-template-columns:minmax(0,1fr)}.langkah{grid-template-columns:1fr}.kertas{margin-top:14px}}
+@media print{
+  body{background:#fff}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header,.gelombang,.langkah,form,.alat,#status,footer,dialog,.kendali,#catatanGuru{display:none!important}
+  .wadah,.kerja{display:block;padding:0;margin:0;max-width:none}
+  #bingkai{overflow:visible;padding:0}
+  #lembar{box-shadow:none;margin:0;zoom:1!important;border-radius:0}
+  #lembar [contenteditable]{background:none!important;box-shadow:none!important}
+}
+
+.wadah.kerja{padding-top:18px}
+input[type=text],input[type=password],select{font-size:1.1rem;padding:12px}
+.utama{font-size:1.5rem;padding:16px}
+summary{cursor:pointer;font-weight:800;margin-top:14px}
+.alat .tombol.cetak{font:800 1.2rem var(--judul);padding:12px 22px}
+.ilustrasi{margin:0}
+.ilustrasi img{display:block;width:100%;height:96mm;object-fit:contain;background:var(--muda);border:3px solid var(--aksen);border-radius:18px}
+.visual .emoji{font-size:calc(3.6em*var(--g,1))}
+@media print{.ilustrasi,.bagian{break-inside:avoid}#lembar{zoom:var(--cetak,1)!important}.ilustrasi img{height:96mm}}
+</style>
+</head>
+<body>
+<header><div class="wadah bar"><div class="logo"><span>✏️</span> LKPD Maker</div></div></header>
+<main class="wadah kerja" id="buat">
+  <form id="form">
+    <label>Kelas</label><div class="kelas" id="pilihKelas"></div>
+    <label for="mapel">Pelajaran</label><select id="mapel"></select>
+    <div id="boksAgama" hidden><label for="agama">Agama</label><select id="agama"><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Khonghucu</option></select></div>
+    <div id="boksLain" hidden><label for="lain">Nama pelajaran</label><input type="text" id="lain" maxlength="60"></div>
+    <label for="materi">Materinya apa?</label>
+    <input type="text" id="materi" required maxlength="160" placeholder="Contoh: daur air">
+    <button class="tombol kuning utama" id="buatBtn" type="submit">✨ Buat LKPD</button>
+    <details><summary>Pilihan lain (boleh dilewati)</summary>
+      <p class="kecil" id="catatanMapel"></p>
+      <label for="tujuan">Tujuan pembelajaran</label><textarea id="tujuan" maxlength="700" placeholder="Kosongkan, nanti dibuatkan"></textarea>
+      <label>Waktu</label><div class="pil" id="pilihWaktu"></div>
+      <label>Pengerjaan</label><div class="pil" id="pilihBentuk"></div>
+      <label>Dimensi profil (maks. 3)</label><div class="pil" id="pilihDimensi"></div>
+      <label for="sekolah">Nama sekolah</label><input type="text" id="sekolah" maxlength="80">
+      <label for="berkas">Bahan ajar (PDF, maks. 4 MB)</label><input type="file" id="berkas" accept=".pdf">
+      <p class="kecil">Jangan sertakan data siswa. Pada paket gratis, Google dapat memakai isinya untuk mengembangkan produk.</p>
+    </details>
+  </form>
+
+  <section aria-label="Pratinjau LKPD">
+    <div class="alat">
+      <button class="tombol cetak" id="cetak" disabled type="button">🖨️ Cetak / Simpan PDF</button>
+      <button class="tombol" id="gambarUlang" disabled type="button">🎨 Ganti gambar</button>
+      <button class="tombol" id="contoh" type="button">Lihat contoh</button>
+      <details><summary style="margin:0">Atur</summary>
+      <button class="tombol" id="urung" disabled type="button">Urungkan</button>
+      <label>Huruf <input type="range" id="huruf" min="-2" max="3" step="0.5" value="0"></label>
+      <label><input type="checkbox" id="lihatSolo"> Label SOLO</label>
+      <label><input type="checkbox" id="hitamPutih"> Hitam-putih</label></details>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="bingkai"><div class="kosong"><b>LKPD tampil di sini</b>Pilih kelas, tulis materi, tekan “Buat LKPD”.</div></div>
+    <p class="kecil" id="catatanGuru"></p>
+  </section>
+</main>
+
+<footer>Hasil AI adalah draf. Guru tetap memeriksa kebenaran isi sebelum dibagikan ke siswa.</footer>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const simpan={ambil(k,s=localStorage){try{return s.getItem(k)}catch{return null}},taruh(k,v,s=localStorage){try{s.setItem(k,v)}catch{}}};
+
+const MAPEL=["Matematika","Bahasa Indonesia","IPAS","Bahasa Inggris","Pendidikan Pancasila","Pendidikan Agama dan Budi Pekerti","PJOK","Seni Rupa","Seni Musik","Seni Tari","Seni Teater","Koding dan Kecerdasan Artifisial","Bahasa Sunda","Bahasa Jawa","Lainnya"];
+const DIMENSI=["Keimanan dan Ketakwaan","Kewargaan","Penalaran Kritis","Kreativitas","Kolaborasi","Kemandirian","Kesehatan","Komunikasi"];
+const WARNA=["#d92d4a","#c46a00","#0e8a5f","#0b7fa8","#3049d6","#7b4fe0"];
+const SOLO=["Unistruktural","Multistruktural","Relasional","Abstrak Diperluas"];
+
+function pil(wadah,nama,daftar,tipe,pilih){
+  daftar.forEach(([v,t])=>{
+    const l=document.createElement("label");
+    l.innerHTML=`<input type="${tipe}" name="${nama}"><span></span>`;
+    const i=l.firstChild;i.value=v;i.checked=v===pilih;l.lastChild.textContent=t;$(wadah).append(l);
+  });
+}
+pil("pilihKelas","kelas",[1,2,3,4,5,6].map(n=>[String(n),String(n)]),"radio","4");
+[...$("pilihKelas").children].forEach((l,i)=>l.style.setProperty("--w",WARNA[i]));
+pil("pilihWaktu","waktu",[["35","35 menit"],["70","70 menit"],["105","105 menit"]],"radio","70");
+pil("pilihBentuk","bentuk",[["Individu","Individu"],["Kelompok","Kelompok"]],"radio","Individu");
+pil("pilihDimensi","dimensi",DIMENSI.map(d=>[d,d]),"checkbox");
+MAPEL.forEach(m=>$("mapel").add(new Option(m)));
+$("mapel").value="Matematika";
+
+const nilai=n=>document.querySelector(`input[name=${n}]:checked`)?.value;
+const fase=k=>k<=2?"A":k<=4?"B":"C";
+function perbaruiMapel(){
+  const m=$("mapel").value,k=+nilai("kelas");
+  $("boksAgama").hidden=m!=="Pendidikan Agama dan Budi Pekerti";
+  $("boksLain").hidden=m!=="Lainnya";$("lain").required=m==="Lainnya";
+  let c=`Fase ${fase(k)} (Kurikulum Merdeka & Pembelajaran Mendalam 2027).`;
+  if(m==="IPAS"&&k<3)c+=" Muatan IPAS pada kelas 1–2 dipadukan.";
+  if(m==="Bahasa Inggris")c+=k<3?" Opsional di kelas 1–2; wajib mulai kelas 3 (2027/2028).":" Instruksi dwibahasa disarankan.";
+  if(m==="Koding dan Kecerdasan Artifisial"&&k<5)c+=" Disarankan mulai kelas 5 (boleh unplugged).";
+  $("catatanMapel").textContent=c;
+}
+$("form").addEventListener("change",e=>{
+  if(e.target.name==="dimensi"&&document.querySelectorAll("input[name=dimensi]:checked").length>3){e.target.checked=false;pesan("Pilih paling banyak 3 dimensi.")}
+  perbaruiMapel();
+});
+perbaruiMapel();
+
+const SYSTEM=`Anda penyusun LKPD poster SD kelas 1-6 (Kurikulum Merdeka, Pembelajaran Mendalam 2027, Taksonomi SOLO: Unistruktural, Multistruktural, Relasional, Abstrak Diperluas). Muat 1 halaman A4 portrait. Bahasa Inggris gunakan dwibahasa (English + arti dalam kurung). Jangan mengarang fakta/sumber.`;
+const S={type:"string"},I={type:"integer"},A=x=>({type:"array",items:x});
+const O=p=>({type:"object",properties:p,required:Object.keys(p),additionalProperties:false});
+const VISUAL=O({isi:S,label:S,jumlah:I,total:I});
+const SOAL=O({visual_jenis:{type:"string",enum:["tidak_ada","benda","alur","pecahan","bangun","poster_sains"]},visual:A(VISUAL),instruksi:S,level_solo:{type:"string",enum:SOLO},jawaban:{type:"string",enum:["garis","gambar","tabel","pilihan","menjodohkan","garis_bilangan","tanpa"]},baris:I,kolom_tabel:A(S),isi_tabel:A(A(S)),pilihan:A(S),pasangan_kiri:A(S),pasangan_kanan:A(S),angka_awal:I,angka_akhir:I});
+const BAGIAN=O({judul:S,hiasan:S,bacaan:S,kegiatan:A(SOAL)});
+const SKEMA=O({judul:S,ikon:S,tujuan:S,dimensi:A({type:"string",enum:DIMENSI}),eksplorasi:BAGIAN,latihan:BAGIAN,kreasi:BAGIAN,refleksi:O({judul:S,pertanyaan:A(S)}),catatan_guru:S});
+
+const MODEL=["gemini-3.8-flash","gemini-3.6-flash","gemini-3.5-flash-lite"];
+async function gemini(parts,json){
+  let galat="Gemini sedang sibuk. Coba lagi sebentar.";
+  for(const m of MODEL){
+    let r;
+    try{r=await fetch("/api/gemini",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:m,parts,json:!!json})})}
+    catch{throw new Error("Tidak bisa tersambung. Periksa internet.")}
+    const d=await r.json().catch(()=>({}));
+    if(r.ok){const t=(d.candidates?.[0]?.content?.parts||[]).filter(p=>!p.thought).map(p=>p.text||"").join("");if(t)return t;continue}
+    if(r.status===401||r.status===403||/api.?key/i.test(d.error?.message||""))throw new Error("Kunci di Netlify belum benar. Hubungi pengelola situs.");
+    if(r.status===429)galat="Jatah gratis habis untuk sementara. Coba lagi nanti atau besok.";
+    else if(r.status===404&&!d.error)throw new Error("Server belum terpasang. Buka lewat alamat Netlify.");
+    else if(r.status!==404&&r.status<500)throw new Error("Gemini menolak: "+(d.error?.message||r.status));
+  }
+  throw new Error(galat);
+}
+async function buatGambar(d,m){
+  const t=await gemini([{text:`Buat SATU ilustrasi SVG untuk LKPD anak SD kelas ${m.kelas}. Topik: ${m.materi} (${m.mapel}). Gaya buku cerita anak: berwarna cerah, latar penuh, objek besar dan jelas, garis tepi gelap, detail kaya, akurat sesuai topik. viewBox="0 0 800 450". TANPA teks, huruf, script, atau gambar luar. Balas hanya kode <svg>...</svg>.`}]);
+  let s=(t.match(/<svg[\s\S]*<\/svg>/i)||[])[0];
+  if(s&&!/\sxmlns=/.test(s))s=s.replace("<svg",'<svg xmlns="http://www.w3.org/2000/svg"');
+  if(!s||new DOMParser().parseFromString(s,"image/svg+xml").querySelector("parsererror"))throw new Error("Gambar gagal dibuat. Tekan “Ganti gambar”.");
+  d.gambar="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(s);
+}
+const keBase64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.split(",")[1]);r.onerror=no;r.readAsDataURL(f)});
+async function bagianBahan(){
+  const f=$("berkas").files[0];if(!f)return[];
+  if(f.size>4*1024*1024)throw new Error("Bahan ajar lebih dari 4 MB.");
+  return[{inlineData:{mimeType:"application/pdf",data:await keBase64(f)}}];
+}
+
+function rapikan(v,s){
+  if(s.type==="object")return Object.fromEntries(Object.entries(s.properties).map(([k,x])=>[k,rapikan(v?.[k],x)]));
+  if(s.type==="array"){const a=(Array.isArray(v)?v:[]).map(x=>rapikan(x,s.items));return s.items.enum?a.filter((x,i)=>s.items.enum.includes(v[i])):a}
+  if(s.type==="integer")return Math.trunc(+v)||0;
+  const t=v==null?"":String(v);return s.enum&&!s.enum.includes(t)?s.enum[0]:t;
+}
+function bacaJawaban(teks,skema){
+  const d=JSON.parse(teks.slice(teks.indexOf("{"),teks.lastIndexOf("}")+1));
+  return rapikan(d,skema);
+}
+function masukan(){
+  let mapel=$("mapel").value;
+  if(mapel==="Lainnya")mapel=$("lain").value.trim();
+  const tampil=mapel;
+  if(mapel==="Pendidikan Agama dan Budi Pekerti")mapel+=" ("+$("agama").value+")";
+  const dim=[...document.querySelectorAll("input[name=dimensi]:checked")].map(i=>i.value);
+  return{kelas:+nilai("kelas"),mapel,tampil,materi:$("materi").value.trim(),tujuan:$("tujuan").value.trim(),waktu:nilai("waktu"),bentuk:nilai("bentuk"),dimensi:dim,sekolah:$("sekolah").value.trim()};
+}
+const ringkas=m=>`Kelas ${m.kelas} (Fase ${fase(m.kelas)}) | ${m.mapel} | Materi: ${m.materi} | Tujuan: ${m.tujuan||"(rumuskan sendiri)"} | ${m.waktu} menit | ${m.bentuk}`;
+
+let D=null,M=null,riwayat=[],bahan=[],sibuk=false;
+function pesan(t,galat){$("status").textContent=t;$("status").className=galat?"galat":""}
+function catat(){riwayat.push(JSON.stringify([D,M]));if(riwayat.length>30)riwayat.shift();$("urung").disabled=false}
+function awet(){simpan.taruh("lkpd_draf",JSON.stringify([D,M]))}
+function kunciSibuk(v){sibuk=v;$("buatBtn").disabled=v;$("gambarUlang").disabled=v||!D;$("contoh").disabled=v;$("lembar")&&($("lembar").inert=v);$("urung").disabled=v||!riwayat.length}
+
+$("form").onsubmit=async e=>{
+  e.preventDefault();if(sibuk)return;
+  const m=masukan();
+  if(!m.materi||!m.mapel)return pesan("Tulis dulu materinya.",true);
+  kunciSibuk(true);
+  try{
+    pesan("⏳ 1/2 Menulis soal…");
+    const b=await bagianBahan();
+    const t=await gemini([...b,{text:SYSTEM+"\nTulisan singkat: tepat 1 kegiatan per bagian, 2 pertanyaan refleksi. visual_jenis jangan poster_sains. Susun LKPD: "+ringkas(m)+"\nBalas JSON sesuai schema:\n"+JSON.stringify(SKEMA)}],true);
+    const hasil=bacaJawaban(t,SKEMA);
+    if(D)catat();D=hasil;M={...m,tujuan:hasil.tujuan};
+    tampilkan();$("bingkai").scrollIntoView();
+    pesan("⏳ 2/2 Menggambar ilustrasi…");
+    await buatGambar(D,M);tampilkan();awet();
+    pesan("✅ Jadi! Periksa isinya, lalu tekan Cetak.");
+  }catch(err){pesan(err instanceof SyntaxError?"Jawaban AI berantakan. Tekan “Buat LKPD” lagi.":err.message,true);if(D)awet()}
+  finally{kunciSibuk(false)}
+};
+$("gambarUlang").onclick=async()=>{
+  if(sibuk)return;
+  kunciSibuk(true);pesan("⏳ Menggambar…");
+  try{catat();await buatGambar(D,M);tampilkan();awet();pesan("✅ Gambar baru siap.")}
+  catch(err){pesan(err.message,true)}finally{kunciSibuk(false)}
+};
+
+function bacaJawaban(teks,skema){return rapikan(JSON.parse(teks.slice(teks.indexOf("{"),teks.lastIndexOf("}")+1)),skema)}
+function el(tag,kelas,teks){const e=document.createElement(tag);if(kelas)e.className=kelas;if(teks!==undefined)e.textContent=teks;return e}
+function edit(tag,induk,kunci,kelas){
+  const e=el(tag,kelas,induk[kunci]);e.contentEditable="true";e.spellcheck=false;e.dir="auto";
+  let dicatat=false;
+  e.onfocus=()=>dicatat=false;
+  e.oninput=()=>{if(!dicatat){catat();dicatat=true}induk[kunci]=e.innerText.replace(/\n$/,"");awet();cocokkan()};
+  return e;
+}
+function tombol(teks,judul,aksi){const b=el("button","",teks);b.type="button";b.title=judul;b.onclick=aksi;return b}
+function ubah(f){if(sibuk)return;catat();f();tampilkan();awet()}
+
+function svg(tag,attr){const e=document.createElementNS("http://www.w3.org/2000/svg",tag);for(const k in attr)e.setAttribute(k,attr[k]);return e}
+function gambarPecahan(a,n){
+  n=Math.max(2,Math.min(12,n|0));a=Math.max(0,Math.min(n,a|0));
+  const v=svg("svg",{viewBox:"-56 -56 112 112",class:"poster-art",role:"img"});
+  for(let i=0;i<n;i++){
+    const t=j=>{const r=2*Math.PI*j/n-Math.PI/2;return`${50*Math.cos(r)} ${50*Math.sin(r)}`};
+    v.append(svg("path",{d:`M0 0L${t(i)}A50 50 0 0 1 ${t(i+1)}Z`,fill:i<a?"#ffd23f":"#fff",stroke:"#1c2147","stroke-width":2.5}));
+  }
+  return v;
+}
+function gambarPosterSains(){
+  const v=svg("svg",{viewBox:"0 0 420 150",class:"poster-art",role:"img"});
+  v.append(svg("rect",{x:6,y:10,width:408,height:130,rx:16,fill:"#eef4ff",stroke:"#3049d6","stroke-width":2.5}));
+  v.append(svg("circle",{cx:68,cy:75,r:34,fill:"#ffd23f",stroke:"#c46a00","stroke-width":2.5}));
+  v.append(svg("polygon",{points:"180,32 238,118 122,118",fill:"#d8f3ff",stroke:"#1c2147","stroke-width":2.5}));
+  const colors=["#ff5d73","#ff9f1c","#ffd23f","#12a672","#3049d6","#7b4fe0"];
+  colors.forEach((c,i)=>v.append(svg("rect",{x:246,y:34+i*14,width:145,height:12,rx:4,fill:c})));
+  return v;
+}
+function areaVisual(q){
+  const w=el("div","visual");
+  if(q.foto){const f=el("img","foto");f.src=q.foto;f.alt="Gambar soal";w.append(f)}
+  const jenis=q.visual_jenis;
+  if(jenis&&jenis!=="tidak_ada")(q.visual||[]).slice(0,5).forEach(it=>{
+    const k=el("figure",jenis==="poster_sains"?"poster-hero":jenis);
+    if(jenis==="pecahan")k.append(gambarPecahan(it.jumlah,it.total));
+    else if(jenis==="poster_sains")k.append(gambarPosterSains());
+    else{const n=jenis==="benda"?Math.max(1,Math.min(6,it.jumlah|0)):1;k.append(el("div","emoji",Array(n).fill(it.isi).join(" ")))}
+    if(it.label)k.append(edit("figcaption",it,"label"));
+    w.append(k);
+  });
+  return w.childElementCount?w:"";
+}
+
+function areaJawab(q){
+  const w=el("div");
+  const n=Math.max(1,Math.min(8,q.baris||1));
+  if(q.jawaban==="garis")for(let i=0;i<n;i++)w.append(el("div","garis"));
+  if(q.jawaban==="gambar"){const g=el("div","gambar");g.style.minHeight=(n*1.75+1.2)+"em";return g}
+  if(q.jawaban==="tabel"){
+    const kol=q.kolom_tabel.length?q.kolom_tabel:(q.kolom_tabel=["Aspek","Catatan"]);
+    if(!q.isi_tabel.length)q.isi_tabel=[kol.map(()=>""),kol.map(()=>"")];
+    const t=el("table","isian"),h=t.insertRow();
+    kol.forEach((_,i)=>h.append(edit("th",kol,i)));
+    q.isi_tabel.forEach(b=>{const tr=t.insertRow();kol.forEach((_,i)=>{b[i]??="";tr.append(edit("td",b,i))})});
+    w.append(t);
+  }
+  if(q.jawaban==="pilihan"){
+    const p=el("div","pilihan");(q.pilihan.length?q.pilihan:["A","B"]).forEach((_,i)=>{const s=el("span");s.append(edit("span",q.pilihan,i));p.append(s)});w.append(p);
+  }
+  if(q.jawaban==="menjodohkan"){
+    const j=el("div","jodoh");
+    q.pasangan_kiri.forEach((_,i)=>{q.pasangan_kanan[i]??="";j.append(edit("div",q.pasangan_kiri,i),edit("div",q.pasangan_kanan,i))});
+    w.append(j);
+  }
+  if(q.jawaban==="garis_bilangan"){
+    let a=q.angka_awal,z=q.angka_akhir;if(!(z>a)){a=0;z=10}z=Math.min(z,a+20);
+    const g=el("div","bilangan");for(let i=a;i<=z;i++)g.append(el("span","",i));w.append(g);
+  }
+  return w;
+}
+const kosongSoal=()=>({visual_jenis:"tidak_ada",visual:[],instruksi:"Tulis pertanyaan di sini.",level_solo:"Multistruktural",jawaban:"garis",baris:2,kolom_tabel:[],isi_tabel:[],pilihan:[],pasangan_kiri:[],pasangan_kanan:[],angka_awal:0,angka_akhir:10});
+
+function bagian(kunci,no,emoji,warna){
+  const b=D[kunci],s=el("section","bagian");s.style.setProperty("--w",warna);
+  const h=el("h3");h.style.color=warna;h.append(el("span","no",no),el("span","",emoji),edit("span",b,"judul"));s.append(h);
+  const k=el("div","kendali");
+  k.append(tombol("+ Soal","Tambah soal",()=>ubah(()=>kunci==="refleksi"?b.pertanyaan.push("Pertanyaan baru"):b.kegiatan.push(kosongSoal()))));
+  s.append(k);
+  if(b.bacaan){
+    const x=edit("div",b,"bacaan","bacaan");
+    if(b.hiasan){const r=el("div","cerita");r.append(x,el("div","hiasan",b.hiasan));s.append(r)}else s.append(x);
+  }
+  if(kunci==="refleksi"){
+    s.classList.add("refleksi");
+    b.pertanyaan.forEach((_,i)=>{
+      const r=el("div","soal"),isi=el("div");isi.append(edit("div",b.pertanyaan,i),el("div","garis"));
+      r.append(el("b","",i+1),isi);s.append(r);
+    });
+    const w=el("div","wajah");w.append("Perasaanku hari ini:",el("span","","😄"),el("span","","🙂"),el("span","","😕"));s.append(w);
+    return s;
+  }
+  b.kegiatan.forEach((q,i)=>{
+    const r=el("div","soal"),isi=el("div"),t=el("div");
+    t.append(el("span","solo",q.level_solo),edit("span",q,"instruksi"));
+    isi.append(t,areaVisual(q),areaJawab(q));
+    const c=el("div","kendali");
+    const sel=el("select");
+    [["garis","Garis"],["gambar","Gambar"],["tabel","Tabel"],["pilihan","Pilihan"],["menjodohkan","Jodohkan"],["garis_bilangan","Garis bilangan"],["tanpa","Tanpa isian"]].forEach(([v,n])=>sel.add(new Option(n,v)));
+    sel.value=q.jawaban;sel.onchange=()=>ubah(()=>q.jawaban=sel.value);
+    c.append(sel,tombol("✕","Hapus",()=>ubah(()=>b.kegiatan.splice(i,1))));
+    r.append(el("b","",i+1),isi,c);s.append(r);
+  });
+  return s;
+}
+
+function tampilkan(){
+  const L=el("article");L.id="lembar";
+  L.append(el("div","poster-ribbon",`FASE ${fase(M.kelas)} · POSTER A4`));
+  const kop=el("div","kop");
+  const ik=el("button","ikon");ik.type="button";ik.textContent=D.ikon||"🌟";
+  const t=el("div","tengah");
+  t.append(edit("h2",D,"judul"),el("div","meta",`${M.sekolah?M.sekolah+" · ":""}${M.tampil}, Kelas ${M.kelas} · ${M.waktu} menit · ${M.bentuk}`));
+  if(D.dimensi.length)t.append(el("div","meta","Dimensi Profil Lulusan: "+D.dimensi.join(", ")));
+  kop.append(ik,t);
+  const id=el("div","identitas");
+  id.append(el("div","",M.bentuk==="Kelompok"?"Kelompok:":"Nama:"),el("div","","Tanggal:"));
+  const tj=el("div","tujuan");tj.append(el("b","","🎯 Tujuan Pembelajaran: "),edit("span",D,"tujuan"));
+  const gb=el("figure","ilustrasi");if(D.gambar){const i=el("img");i.src=D.gambar;i.alt="Ilustrasi "+M.materi;gb.append(i)}
+  L.append(
+    kop,id,tj,D.gambar?gb:"",
+    bagian("eksplorasi","01","🔍","#1d4ed8"),
+    bagian("latihan","02","✏️","#b4233a"),
+    bagian("kreasi","03","💡","#0b7a53"),
+    bagian("refleksi","04","🪞","#6434c9")
+  );
+  $("bingkai").replaceChildren(L);
+  $("catatanGuru").textContent=D.catatan_guru?"Catatan guru (tidak tercetak): "+D.catatan_guru:"";
+  $("cetak").disabled=false;$("gambarUlang").disabled=sibuk;
+  opsi();
+}
+
+function cocokkan(){
+  const L=$("lembar");if(!L)return;
+  L.style.zoom=1;
+  const dasar=(M.kelas<=2?12.5:M.kelas<=4?11.2:10.6)+ +$("huruf").value;
+  const pt=Math.max(9.5,dasar);
+  L.style.setProperty("--fs",pt+"pt");
+  L.style.zoom=Math.min(1,$("bingkai").clientWidth/L.offsetWidth);
+}
+function opsi(){
+  const L=$("lembar");if(!L)return;
+  L.classList.toggle("tanpa-solo",!$("lihatSolo").checked);
+  L.classList.toggle("hp",$("hitamPutih").checked);
+  cocokkan();
+}
+$("huruf").oninput=$("lihatSolo").onchange=$("hitamPutih").onchange=opsi;
+addEventListener("resize",()=>cocokkan());
+$("urung").onclick=()=>{if(!riwayat.length)return;[D,M]=JSON.parse(riwayat.pop());tampilkan();awet();$("urung").disabled=!riwayat.length};
+$("cetak").onclick=async()=>{await document.fonts.ready;const L=$("lembar");L.style.zoom=1;
+  L.style.setProperty("--cetak",Math.max(.75,Math.min(1,1115/L.offsetHeight)));window.print();cocokkan()};
+
+$("contoh").onclick=()=>{
+  if(D)catat();
+  M={kelas:4,mapel:"IPAS",tampil:"IPAS",materi:"Sifat-sifat Cahaya",tujuan:"Menjelaskan sifat cahaya melalui pengamatan poster dan percobaan sederhana.",waktu:"70",bentuk:"Individu",dimensi:["Penalaran Kritis","Kreativitas"],sekolah:""};
+  D={
+    judul:"Poster Sifat-Sifat Cahaya",ikon:"💡",tujuan:M.tujuan,dimensi:M.dimensi,
+    eksplorasi:{
+      judul:"Ayo Mengamati Poster",hiasan:"☀️ 🌈 🔎",
+      bacaan:"Perhatikan ilustrasi cahaya dan prisma di bawah. Cahaya dapat merambat lurus, menembus benda bening, dipantulkan, dan diuraikan.",
+      kegiatan:[{visual_jenis:"poster_sains",visual:[{isi:"cahaya",label:"Spektrum Cahaya & Prisma",jumlah:1,total:0}],instruksi:"Sebutkan dua sifat cahaya yang tampak pada poster.",level_solo:"Multistruktural",jawaban:"garis",baris:2,kolom_tabel:[],isi_tabel:[],pilihan:[],pasangan_kiri:[],pasangan_kanan:[],angka_awal:0,angka_akhir:0}]
+    },
+    latihan:{
+      judul:"Ayo Memasangkan",hiasan:"🔗 ✏️",bacaan:"",
+      kegiatan:[{visual_jenis:"tidak_ada",visual:[],instruksi:"Hubungkan fenomena dengan sifat cahaya yang sesuai.",level_solo:"Relasional",jawaban:"menjodohkan",baris:1,kolom_tabel:[],isi_tabel:[],pilihan:[],pasangan_kiri:["Sendok tampak bengkok di gelas","Bayangan di cermin datar","Pelangi setelah hujan"],pasangan_kanan:["Pemantulan cahaya","Penguraian cahaya","Pembiasan cahaya"],angka_awal:0,angka_akhir:0}]
+    },
+    kreasi:{
+      judul:"Ayo Berkreasi",hiasan:"🎨 🌟",bacaan:"",
+      kegiatan:[{visual_jenis:"tidak_ada",visual:[],instruksi:"Tantangan: Gambar poster kampanye hemat energi atau percobaan cahaya buatanmu sendiri.",level_solo:"Abstrak Diperluas",jawaban:"gambar",baris:4,kolom_tabel:[],isi_tabel:[],pilihan:[],pasangan_kiri:[],pasangan_kanan:[],angka_awal:0,angka_akhir:0}]
+    },
+    refleksi:{judul:"Refleksi",pertanyaan:["Apa hal baru yang kamu pahami hari ini?","Apa yang masih membuatmu penasaran?"]},
+    catatan_guru:"Contoh poster bawaan."
+  };
+  tampilkan();awet();pesan("Contoh poster dimuat. Klik teks untuk mengedit.");
+};
+
+try{const d=JSON.parse(simpan.ambil("lkpd_draf"));if(d&&d[0]){[D,M]=d;tampilkan()}}catch{D=M=null}
+</script>
+</body>
+</html>
