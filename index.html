@@ -339,7 +339,7 @@ $("form").onsubmit=async e=>{
   try{
     pesan("⏳ 1/2 Menulis soal…");
     const b=await bagianBahan();
-    const t=await gemini([...b,{text:SYSTEM+(m.mapel==="Bahasa Inggris"?" Gunakan dwibahasa: English + arti dalam kurung.":" WAJIB seluruh teks dalam "+(/^Bahasa (Sunda|Jawa)$/.test(m.mapel)?m.mapel:"Bahasa Indonesia")+", termasuk judul dan subjudul. DILARANG memakai bahasa Inggris.")+"\nTulisan singkat: tepat 1 kegiatan per bagian, 2 pertanyaan refleksi. visual_jenis jangan poster_sains. Susun LKPD: "+ringkas(m)+"\nBalas JSON sesuai schema:\n"+JSON.stringify(SKEMA)}],true);
+    const t=await gemini([...b,{text:SYSTEM+(m.mapel==="Bahasa Inggris"?" Gunakan dwibahasa: English + arti dalam kurung.":" WAJIB seluruh teks dalam "+(/^Bahasa (Sunda|Jawa)$/.test(m.mapel)?m.mapel:"Bahasa Indonesia")+", termasuk judul dan subjudul. DILARANG memakai bahasa Inggris.")+"\nTulisan singkat: tepat 1 kegiatan per bagian, 2 pertanyaan refleksi. visual_jenis jangan poster_sains. Susun LKPD: "+ringkas(m)+"\nBalas JSON sesuai schema:\n"+JSON.stringify(SKEMA)+(m.mapel==="Bahasa Inggris"?"":"\nPENTING: tulis setiap nilai teks hanya dalam "+(/^Bahasa (Sunda|Jawa)$/.test(m.mapel)?m.mapel:"Bahasa Indonesia")+". Jangan beri terjemahan, padanan, atau keterangan bahasa Inggris, baik dalam kurung maupun setelah garis miring.")}],true);
     const hasil=bacaJawaban(t,SKEMA);
     if(D)catat();D=hasil;M={...m,tujuan:hasil.tujuan};
     tampilkan();$("bingkai").scrollIntoView();
