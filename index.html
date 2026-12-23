@@ -267,7 +267,7 @@ $("form").addEventListener("change",e=>{
 });
 perbaruiMapel();
 
-const SYSTEM=`Anda penyusun LKPD poster SD kelas 1-6 (Kurikulum Merdeka, Pembelajaran Mendalam 2027, Taksonomi SOLO: Unistruktural, Multistruktural, Relasional, Abstrak Diperluas). Muat 1 halaman A4 portrait. Bahasa Inggris gunakan dwibahasa (English + arti dalam kurung). Jangan mengarang fakta/sumber.`;
+const SYSTEM=`Anda penyusun LKPD poster SD kelas 1-6 (Kurikulum Merdeka, Pembelajaran Mendalam 2027, Taksonomi SOLO: Unistruktural, Multistruktural, Relasional, Abstrak Diperluas). Muat 1 halaman A4 portrait. Jangan mengarang fakta/sumber.`;
 const S={type:"string"},I={type:"integer"},A=x=>({type:"array",items:x});
 const O=p=>({type:"object",properties:p,required:Object.keys(p),additionalProperties:false});
 const VISUAL=O({isi:S,label:S,jumlah:I,total:I});
@@ -339,7 +339,7 @@ $("form").onsubmit=async e=>{
   try{
     pesan("⏳ 1/2 Menulis soal…");
     const b=await bagianBahan();
-    const t=await gemini([...b,{text:SYSTEM+"\nTulisan singkat: tepat 1 kegiatan per bagian, 2 pertanyaan refleksi. visual_jenis jangan poster_sains. Susun LKPD: "+ringkas(m)+"\nBalas JSON sesuai schema:\n"+JSON.stringify(SKEMA)}],true);
+    const t=await gemini([...b,{text:SYSTEM+(m.mapel==="Bahasa Inggris"?" Gunakan dwibahasa: English + arti dalam kurung.":" WAJIB seluruh teks dalam "+(/^Bahasa (Sunda|Jawa)$/.test(m.mapel)?m.mapel:"Bahasa Indonesia")+", termasuk judul dan subjudul. DILARANG memakai bahasa Inggris.")+"\nTulisan singkat: tepat 1 kegiatan per bagian, 2 pertanyaan refleksi. visual_jenis jangan poster_sains. Susun LKPD: "+ringkas(m)+"\nBalas JSON sesuai schema:\n"+JSON.stringify(SKEMA)}],true);
     const hasil=bacaJawaban(t,SKEMA);
     if(D)catat();D=hasil;M={...m,tujuan:hasil.tujuan};
     tampilkan();$("bingkai").scrollIntoView();
